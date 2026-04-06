@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shield_gradient" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06b6d4" />
+      <stop offset="1" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  {/* Outer Hexagon Shield */}
+  <path d="M256 48L76 136V256C76 366.5 152.8 469.2 256 496C359.2 469.2 436 366.5 436 256V136L256 48Z" fill="#0A0A0B" stroke="url(#shield_gradient)" stroke-width="12" />
+  
+  {/* Inner Core (Digital Nexus) */}
+  <g filter="url(#glow)">
+    <path d="M256 160L320 224L256 288L192 224L256 160Z" fill="url(#shield_gradient)" />
+    <circle cx="256" cy="224" r="12" fill="white" />
+    
+    {/* Specialized N Shape */}
+    <path d="M200 320V190L256 250L312 190V320" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+  </g>
+  
+  {/* Circuit accents */}
+  <path d="M120 180H160M352 180H392M200 400H312" stroke="url(#shield_gradient)" stroke-width="4" stroke-linecap="round" />
+</svg>
