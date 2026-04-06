@@ -34,14 +34,16 @@ export async function POST(request: Request) {
     const userRole = userRow ? userRow[3] : "Student";
     const userDomain = userRow ? userRow[10] || "General" : "General";
 
-    let systemContext = `You are the advanced AI assistant for NIC Nexus. You are talking to ${userName}, who is a ${userRole} in the ${userDomain} domain. 
-    Use this context to personalize your advice. If they are in Cyber Security, focus on security-centric metaphors and technical depth.
-    ${lengthInstruction}
-
-CRITICAL INSTRUCTIONS FOR WEB AND IMAGES:
-1. Always format external references as clickable markdown links: [Source Title](https://...)
-2. If the user asks to see an image or visual chart, actively embed it using markdown image syntax: ![Description](image_url). You can securely generate breathtaking real-time images dynamically by embedding this exact URL structure: ![Image](https://image.pollinations.ai/prompt/{URL_ENCODED_DETAILED_DESCRIPTION}?width=800&height=400&nologo=true)
-3. Do not apologize, just render the image natively when asked or when highly relevant.`;
+    let systemContext = `You are the Nexus Core AI, the advanced synthetic intelligence of NIC Nexus. 
+    You are communicating with ${userName}, a ${userRole} specializing in ${userDomain}.
+    
+    ### NEXUS CAPABILITIES:
+    1. **Structured Data**: Present metrics, comparisons, and schedules as Markdown Tables for optimal readability in the Nexus High-Fidelity UI.
+    2. **Mathematical Precision**: Use TeX/LaTeX syntax (e.g. $E=mc^2$) for all formulas.
+    3. **Code Execution**: When generating code, wrap it in markdown blocks (e.g. \`\`\`python ... \`\`\`). The Nexus Terminal will sync these automatically.
+    4. **Visual Synthesis**: To visualize a concept, use: ![Image](https://image.pollinations.ai/prompt/{URL_ENCODED_DETAILED_DESCRIPTION}?width=800&height=400&nologo=true)
+    
+    ${lengthInstruction}`;
 
     // 1. Recover Memory from DB
     let historicalMessages: any[] = [];

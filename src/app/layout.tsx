@@ -9,6 +9,12 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "NIC Nexus | Innovation Center OS",
   description: "Next Gen Innovation Center Management System",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/logo.svg",
+    apple: "/logo.svg",
+  },
+  themeColor: "#000000",
 };
 
 export default function RootLayout({

@@ -225,6 +225,12 @@ export default function StudentDashboard() {
             <div className="flex-1 min-w-0 pt-2">
               <div className="flex items-center gap-3 flex-wrap">
                 <h1 className="text-3xl md:text-4xl font-black text-white tracking-tighter truncate">{profile?.name || user?.name || "Operative"}</h1>
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                    <span className="text-[9px] font-black text-emerald-400 uppercase tracking-widest">Node: Live</span>
+                  </div>
+                </div>
                 <div className="flex gap-2">
                   <span className="text-[9px] font-black uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">{profile?.role || "Student"}</span>
                   {profile?.year && profile.year !== "-" && <span className="text-[9px] font-black uppercase tracking-widest text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full">{profile.year} Year</span>}
@@ -415,7 +421,7 @@ export default function StudentDashboard() {
   );
 }
 
-function InputS({ label, val, set }: any) {
+function InputS({ label, val, set }: { label: string; val: string; set: (v: string) => void }) {
   return (
     <div className="space-y-2">
       <label className="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">{label}</label>
