@@ -7,6 +7,7 @@ import { useUserStore } from "@/lib/store";
 import { ShieldAlert, Plus, Camera } from "lucide-react";
 import ChatBot from "@/components/dashboards/ChatBot";
 import LeaderboardModal from "@/components/dashboards/Leaderboard";
+import UploadModal from "@/components/dashboards/UploadModal";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -136,7 +137,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </main>
 
       <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />
-      {/* Floating Chat Integration */}
+      <UploadModal />
       <ChatBot />
 
       {/* ── Fixed Bottom Action Bar ── */}

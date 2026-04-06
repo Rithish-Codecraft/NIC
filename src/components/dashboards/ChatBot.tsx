@@ -106,7 +106,7 @@ export default function ChatBot() {
     return (
       <Button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-[2rem] shadow-[0_8px_32px_rgba(6,182,212,0.3)] z-[1000] bg-primary hover:scale-110 active:scale-95 transition-all group border border-white/20"
+        className="fixed bottom-28 md:bottom-6 right-6 h-16 w-16 rounded-[2rem] shadow-[0_8px_32px_rgba(6,182,212,0.3)] z-[10000] bg-primary hover:scale-110 active:scale-95 transition-all group border border-white/20"
       >
         <MessageSquare className="w-8 h-8 text-white group-hover:rotate-12 transition-transform" />
       </Button>
