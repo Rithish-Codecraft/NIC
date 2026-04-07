@@ -106,7 +106,7 @@ export default function ChatBot() {
     return (
       <Button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-28 md:bottom-6 right-6 h-16 w-16 rounded-[2rem] shadow-[0_8px_32px_rgba(6,182,212,0.3)] z-[10000] bg-primary hover:scale-110 active:scale-95 transition-all group border border-white/20"
+        className="fixed bottom-24 md:bottom-6 right-6 h-16 w-16 rounded-[2rem] shadow-[0_8px_32px_rgba(6,182,212,0.3)] z-[10000] bg-primary hover:scale-110 active:scale-95 transition-all group border border-white/20"
       >
         <MessageSquare className="w-8 h-8 text-white group-hover:rotate-12 transition-transform" />
       </Button>
@@ -114,7 +114,7 @@ export default function ChatBot() {
   }
 
   return (
-    <div className="fixed inset-0 md:inset-6 z-[2000] bg-black/40 backdrop-blur-3xl md:rounded-[3rem] border border-white/10 shadow-3xl flex overflow-hidden animate-in fade-in zoom-in-95 duration-500">
+    <div className="fixed inset-0 md:inset-6 z-[10005] bg-black/40 backdrop-blur-3xl md:rounded-[3rem] border border-white/10 shadow-3xl flex overflow-hidden animate-in fade-in zoom-in-95 duration-500">
       
       {/* ── SIDEBAR (HISTORY) ── */}
       <div className={`${isSidebarOpen ? "w-64" : "w-0"} bg-black/40 border-r border-white/5 transition-all duration-300 flex flex-col overflow-hidden hidden md:flex`}>

@@ -142,38 +142,40 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* ── Fixed Bottom Action Bar ── */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-[9999] flex justify-center pb-6"
+        className="fixed bottom-0 left-0 right-0 z-[9999] flex justify-center pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         style={{ pointerEvents: 'none' }}
       >
         <div
-          className="flex items-center bg-black/70 backdrop-blur-[60px] border border-white/[0.12] rounded-full shadow-[0_-4px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.08)] p-1.5 gap-0.5"
-          style={{ pointerEvents: 'all', animation: 'slideUpIsland 0.7s cubic-bezier(0.16,1,0.3,1) both' }}
+          className="flex items-center bg-black/80 backdrop-blur-[40px] border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4),0_0_1px_1px_rgba(255,255,255,0.05),0_0_20px_rgba(var(--primary-rgb),0.1)] rounded-full p-1.5 gap-0.5"
+          style={{ 
+            pointerEvents: 'all', 
+            animation: 'slideUpIsland 0.8s cubic-bezier(0.16,1,0.3,1) both',
+          }}
         >
           <button
             onClick={() => {
-              // dispatch a custom event the StudentDashboard listens to
               window.dispatchEvent(new CustomEvent('nic:openUpload', { detail: { camera: false } }));
             }}
-            className="flex items-center gap-2.5 pl-3 pr-5 py-3 rounded-full hover:bg-white/10 active:scale-95 transition-all duration-200 text-white group"
+            className="flex items-center gap-2.5 pl-3 pr-5 py-3 rounded-full hover:bg-white/10 active:scale-95 transition-all duration-300 text-white group"
           >
-            <div className="w-8 h-8 bg-blue-500/20 group-hover:bg-blue-500/30 border border-blue-500/20 rounded-full flex items-center justify-center transition-all shrink-0">
-              <Plus className="w-4 h-4 text-blue-400" />
+            <div className="w-9 h-9 bg-primary/10 group-hover:bg-primary/20 border border-primary/20 rounded-full flex items-center justify-center transition-all shrink-0">
+              <Plus className="w-5 h-5 text-primary" />
             </div>
-            <span className="font-bold text-sm tracking-tight whitespace-nowrap">Upload File</span>
+            <span className="font-black text-[13px] tracking-tight uppercase whitespace-nowrap opacity-80 group-hover:opacity-100">Upload File</span>
           </button>
 
-          <div className="w-px h-7 bg-white/10 mx-1 shrink-0"></div>
+          <div className="w-px h-8 bg-white/10 mx-1 shrink-0"></div>
 
           <button
             onClick={() => {
               window.dispatchEvent(new CustomEvent('nic:openUpload', { detail: { camera: true } }));
             }}
-            className="flex items-center gap-2.5 pl-3 pr-5 py-3 rounded-full hover:bg-white/10 active:scale-95 transition-all duration-200 text-white group"
+            className="flex items-center gap-2.5 pl-3 pr-5 py-3 rounded-full hover:bg-white/10 active:scale-95 transition-all duration-300 text-white group"
           >
-            <div className="w-8 h-8 bg-emerald-500/20 group-hover:bg-emerald-500/30 border border-emerald-500/20 rounded-full flex items-center justify-center transition-all shrink-0">
-              <Camera className="w-4 h-4 text-emerald-400" />
+            <div className="w-9 h-9 bg-emerald-500/10 group-hover:bg-emerald-500/20 border border-emerald-500/20 rounded-full flex items-center justify-center transition-all shrink-0">
+              <Camera className="w-5 h-5 text-emerald-400" />
             </div>
-            <span className="font-bold text-sm tracking-tight whitespace-nowrap">Snap Picture</span>
+            <span className="font-black text-[13px] tracking-tight uppercase whitespace-nowrap opacity-80 group-hover:opacity-100">Snap Picture</span>
           </button>
         </div>
       </div>

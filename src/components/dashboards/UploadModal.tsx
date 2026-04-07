@@ -9,6 +9,7 @@ export default function UploadModal() {
   const { user, profile } = useUserStore();
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [fileRef, setFileRef] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -92,6 +93,7 @@ export default function UploadModal() {
     setIsSubmitting(true);
     
     try {
+      stopCamera(); // Ensure camera is off during transmission
       let finalDriveUrl = "";
       if (fileRef) {
         const form = new FormData();
@@ -117,12 +119,17 @@ export default function UploadModal() {
       });
 
       if (response.ok) {
-        setIsOpen(false);
-        setPreview(null);
-        setFileRef(null);
-        setTextReport("");
-        alert("Success: Mission data committed to Nexus DB.");
+        setIsSuccess(true);
         window.dispatchEvent(new Event('nic:refreshDashboard'));
+        
+        // Wait for user to see success before closing
+        setTimeout(() => {
+          setIsOpen(false);
+          setIsSuccess(false);
+          setPreview(null);
+          setFileRef(null);
+          setTextReport("");
+        }, 2000);
       }
     } catch (error) {
       console.error(error);
@@ -181,18 +188,18 @@ export default function UploadModal() {
                  <div className="w-full h-full flex flex-col items-center justify-center gap-4">
                     <Upload className="w-10 h-10 text-white/10 group-hover:text-primary transition-all" />
                     <p className="text-[9px] font-black text-white/20 uppercase tracking-widest">Select Evidence Artifact</p>
-                    <input type="file" onChange={handleFileSelect} className="absolute inset-0 opacity-0 cursor-pointer" />
+
                  </div>
                )}
             </div>
 
             <Button 
-               onClick={handleSubmit} 
-               disabled={isSubmitting || (!textReport && !fileRef)}
-               className="w-full py-8 rounded-2xl bg-primary text-white font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-20"
-            >
-               {isSubmitting ? "Transmitting..." : "Execute Nexus Commit"}
-            </Button>
+                onClick={handleSubmit} 
+                disabled={isSubmitting || isSuccess || (!textReport && !fileRef)}
+                className={`w-full py-8 rounded-2xl font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 ${isSuccess ? "bg-emerald-500 text-white" : "bg-primary text-white"}`}
+             >
+                {isSubmitting ? "Transmitting..." : isSuccess ? "Sync Complete ✔" : "Execute Nexus Commit"}
+             </Button>
           </div>
         </div>
       </div>

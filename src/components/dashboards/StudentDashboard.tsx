@@ -22,62 +22,64 @@ export default function StudentDashboard() {
   const [files, setFiles] = useState<any[]>([]);
   const [loadingWidgets, setLoadingWidgets] = useState(true);
 
-  useEffect(() => {
-    const fetchCoreData = async () => {
-      try {
-        const [taskRes, progressRes, profileRes] = await Promise.all([
-          fetch("/api/v1/tasks"),
-          fetch("/api/v1/progress/me"),
-          fetch("/api/v1/users/me")
-        ]);
-        
-        if (taskRes.ok) {
-           const data = await taskRes.json();
-           setTasks(data.tasks || []);
-        }
-        if (progressRes.ok) {
-           const data = await progressRes.json();
-           setUserProgress(data.progress || []);
-        }
-        if (profileRes.ok) {
-           const data = await profileRes.json();
-           if (data.success) setProfile(data.profile);
-        }
-      } catch (err) {
-        console.error("Dashboard fetch error:", err);
+  const fetchWidgets = async () => {
+    try {
+      const [calRes, driveRes] = await Promise.all([
+        fetch("/api/v1/calendar"),
+        fetch("/api/v1/drive")
+      ]);
+      if (calRes.ok) {
+        const data = await calRes.json();
+        setEvents(data.events || []);
       }
-    };
+      if (driveRes.ok) {
+        const data = await driveRes.json();
+        setFiles(data.files || []);
+      }
+    } catch (err) {
+      console.error("Widgets fetch error:", err);
+    } finally {
+      setLoadingWidgets(false);
+    }
+  };
+
+  const fetchCoreData = async () => {
+    try {
+      const [taskRes, progressRes, profileRes] = await Promise.all([
+        fetch("/api/v1/tasks"),
+        fetch("/api/v1/progress/me"),
+        fetch("/api/v1/users/me")
+      ]);
+      
+      if (taskRes.ok) {
+         const data = await taskRes.json();
+         setTasks(data.tasks || []);
+      }
+      if (progressRes.ok) {
+         const data = await progressRes.json();
+         setUserProgress(data.progress || []);
+      }
+      if (profileRes.ok) {
+         const data = await profileRes.json();
+         if (data.success) setProfile(data.profile);
+      }
+    } catch (err) {
+      console.error("Dashboard fetch error:", err);
+    }
+  };
+
+  const refreshAllData = () => {
     fetchCoreData();
+    fetchWidgets();
+  };
+
+  useEffect(() => {
+    refreshAllData();
 
     // Listen for refresh requests
-    const refreshHandler = () => fetchCoreData();
-    window.addEventListener('nic:refreshDashboard', refreshHandler);
-    return () => window.removeEventListener('nic:refreshDashboard', refreshHandler);
+    window.addEventListener('nic:refreshDashboard', refreshAllData);
+    return () => window.removeEventListener('nic:refreshDashboard', refreshAllData);
   }, [setProfile]);
-
-  useEffect(() => {
-    const fetchWidgets = async () => {
-      try {
-        const [calRes, driveRes] = await Promise.all([
-          fetch("/api/v1/calendar"),
-          fetch("/api/v1/drive")
-        ]);
-        if (calRes.ok) {
-          const data = await calRes.json();
-          setEvents(data.events || []);
-        }
-        if (driveRes.ok) {
-          const data = await driveRes.json();
-          setFiles(data.files || []);
-        }
-      } catch (err) {
-        console.error("Widgets fetch error:", err);
-      } finally {
-        setLoadingWidgets(false);
-      }
-    };
-    fetchWidgets();
-  }, []);
 
   const getTaskStatus = (tid: string) => {
      const prog = userProgress.find(p => p.taskId === tid);

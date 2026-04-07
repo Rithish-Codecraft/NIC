@@ -10,11 +10,17 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const fetchStats = () => {
     fetch("/api/v1/admin/stats")
       .then(res => res.json())
       .then(data => { if (data.success) setStats(data.stats); })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchStats();
+    window.addEventListener('nic:refreshDashboard', fetchStats);
+    return () => window.removeEventListener('nic:refreshDashboard', fetchStats);
   }, []);
   
   return (
