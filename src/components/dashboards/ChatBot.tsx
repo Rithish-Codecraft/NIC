@@ -5,16 +5,72 @@ import {
   MessageSquare, X, Send, Sparkles, Maximize2, Minimize2, 
   TerminalSquare, SlidersHorizontal, Globe, Paperclip,
   Bold, Italic, Type, Code, Trash2, History, Layout, 
-  ChevronLeft, ChevronRight, Copy, Play
+  ChevronLeft, ChevronRight, Copy, Play, Check
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/lib/store";
 import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
 }
+
+// ── CUSTOM CODE CONSOLE COMPONENT ──
+const CodeBlock = ({ inline, className, children, ...props }: any) => {
+  const [copied, setCopied] = useState(false);
+  const match = /language-(\w+)/.exec(className || "");
+  const language = match ? match[1] : "code";
+  const codeString = String(children).replace(/\n$/, "");
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(codeString);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  if (inline) {
+    return (
+      <code className="bg-white/10 px-1.5 py-0.5 rounded text-primary font-mono text-xs" {...props}>
+        {children}
+      </code>
+    );
+  }
+
+  return (
+    <div className="my-6 rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d12] shadow-2xl group/code">
+      {/* Console Header */}
+      <div className="flex items-center justify-between px-4 py-2 bg-white/[0.03] border-b border-white/5">
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/40"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20 border border-yellow-500/40"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/20 border border-emerald-500/40"></div>
+          </div>
+          <span className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-2">{language}</span>
+        </div>
+        <button 
+          onClick={handleCopy}
+          className="flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-white/5 text-white/30 hover:text-primary transition-all text-[10px] font-bold uppercase tracking-tighter"
+        >
+          {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+          {copied ? "Synced" : "Copy"}
+        </button>
+      </div>
+      
+      {/* Code Content */}
+      <div className="p-5 overflow-x-auto scroller-hide bg-black/20">
+        <pre className="font-mono text-[13px] leading-relaxed text-white/80 selection:bg-primary/30">
+          <code className={className} {...props}>
+            {children}
+          </code>
+        </pre>
+      </div>
+    </div>
+  );
+};
 
 export default function ChatBot() {
   const { user, profile } = useUserStore();
@@ -170,9 +226,17 @@ export default function ChatBot() {
         {/* MESSAGES */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
           {messages.map((msg, i) => (
-            <div key={i} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start underline-cyan-400"}`}>
-               <div className={`max-w-[85%] rounded-[2rem] px-6 py-4 leading-relaxed text-sm ${msg.role === "user" ? "bg-primary text-white rounded-tr-sm shadow-xl shadow-primary/10" : "bg-white/[0.03] border border-white/10 text-white/90 rounded-tl-sm prose prose-invert prose-p:my-1 prose-pre:bg-black/50 prose-pre:p-4 prose-pre:rounded-[1.5rem] prose-a:text-primary prose-table:border prose-table:border-white/10 prose-th:bg-white/5 prose-td:p-2"}`}>
-                  <ReactMarkdown>{msg.content}</ReactMarkdown>
+            <div key={i} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
+               <div className={`max-w-[85%] rounded-[2rem] px-6 py-4 leading-relaxed text-sm ${msg.role === "user" ? "bg-primary text-white rounded-tr-sm shadow-xl shadow-primary/10" : "bg-white/[0.03] border border-white/10 text-white/90 rounded-tl-sm prose prose-invert prose-p:my-1 prose-a:text-primary prose-table:border prose-table:border-white/10 prose-th:bg-white/5 prose-td:p-2"}`}>
+                  <ReactMarkdown 
+                    remarkPlugins={[remarkMath]} 
+                    rehypePlugins={[rehypeKatex]}
+                    components={{
+                      code: CodeBlock
+                    }}
+                  >
+                    {msg.content}
+                  </ReactMarkdown>
                </div>
             </div>
           ))}
@@ -198,7 +262,7 @@ export default function ChatBot() {
              <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-black uppercase tracking-widest hover:bg-emerald-500/20">
                <div className="w-2 h-2 rounded-full bg-emerald-400"></div> Output Table
              </button>
-             <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-500/20">
+             <button onClick={() => insertFormat("$$ \nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \n$$")} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-500/20">
                LaTeX Math
              </button>
           </div>
