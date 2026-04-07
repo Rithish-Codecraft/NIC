@@ -41,29 +41,29 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
   }
 
   return (
-    <div className="my-6 rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d12] shadow-2xl group/code">
+    <div className="my-8 rounded-[1.5rem] overflow-hidden border border-white/20 bg-[#0d0d12] shadow-2xl group/code">
       {/* Console Header */}
-      <div className="flex items-center justify-between px-4 py-2 bg-white/[0.03] border-b border-white/5">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/40"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20 border border-yellow-500/40"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/20 border border-emerald-500/40"></div>
+      <div className="flex items-center justify-between px-5 py-3 bg-white/[0.04] border-b border-white/[0.08]">
+        <div className="flex items-center gap-3">
+          <div className="flex gap-1.5 shrink-0">
+            <div className="w-3 h-3 rounded-full bg-red-500/30 border border-red-500/50"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500/30 border border-yellow-500/50"></div>
+            <div className="w-3 h-3 rounded-full bg-emerald-500/30 border border-emerald-500/50"></div>
           </div>
-          <span className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-2">{language}</span>
+          <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em] ml-2 font-mono">{language}</span>
         </div>
         <button 
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-white/5 text-white/30 hover:text-primary transition-all text-[10px] font-bold uppercase tracking-tighter"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 text-white/40 hover:text-primary transition-all text-[10px] font-black uppercase tracking-widest border border-transparent hover:border-primary/20"
         >
-          {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
           {copied ? "Synced" : "Copy"}
         </button>
       </div>
       
       {/* Code Content */}
-      <div className="p-5 overflow-x-auto scroller-hide bg-black/20">
-        <pre className="font-mono text-[13px] leading-relaxed text-white/80 selection:bg-primary/30">
+      <div className="p-6 overflow-x-auto scrollbar-hide bg-black/40">
+        <pre className="font-mono text-[13px] md:text-[14px] leading-relaxed text-white/95 selection:bg-primary/40 selection:text-white">
           <code className={className} {...props}>
             {children}
           </code>
@@ -283,7 +283,7 @@ export default function ChatBot() {
         <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
           {messages.map((msg, i) => (
             <div key={i} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
-               <div className={`max-w-[90%] md:max-w-[85%] rounded-[2rem] px-6 py-4 leading-relaxed text-sm ${msg.role === "user" ? "bg-primary text-white rounded-tr-sm shadow-xl shadow-primary/10" : "bg-white/[0.03] border border-white/10 text-white/90 rounded-tl-sm prose prose-invert prose-p:my-1 prose-a:text-primary prose-table:border prose-table:border-white/10 prose-th:bg-white/5 prose-td:p-2 prose-th:p-2"}`}>
+               <div className={`max-w-[90%] md:max-w-[85%] rounded-[2rem] px-6 py-4 leading-relaxed text-sm ${msg.role === "user" ? "bg-primary text-white rounded-tr-sm shadow-xl shadow-primary/10" : "bg-white/[0.03] border border-white/10 text-white/90 rounded-tl-sm prose prose-invert prose-p:my-2 prose-a:text-primary prose-table:border prose-table:border-white/20 prose-th:bg-white/10 prose-th:p-3 prose-td:p-3 prose-td:border-white/10"}`}>
                   <ReactMarkdown 
                     remarkPlugins={[remarkMath, remarkGfm]} 
                     rehypePlugins={[rehypeKatex]}
