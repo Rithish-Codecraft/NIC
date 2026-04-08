@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Trophy, Medal, Star, X, Zap, Crown } from "lucide-react";
 
-export default function LeaderboardModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
+export default function LeaderboardModal({ isOpen, onCloseAction }: { isOpen: boolean, onCloseAction: () => void }) {
   const [leaders, setLeaders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -21,24 +21,24 @@ export default function LeaderboardModal({ isOpen, onClose }: { isOpen: boolean,
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-2xl flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="glass-panel w-full max-w-2xl sm:rounded-[2.5rem] rounded-t-[2.5rem] overflow-hidden animate-in fade-in slide-in-from-bottom-8 sm:zoom-in-95 duration-300 relative">
+      <div className="glass-panel w-full max-w-2xl sm:rounded-[2.5rem] rounded-t-[2.5rem] overflow-hidden animate-in fade-in slide-in-from-bottom-8 sm:zoom-in-95 duration-300 relative" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
 
         {/* Top gradient shimmer */}
         <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-yellow-500/15 via-amber-500/5 to-transparent pointer-events-none"></div>
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-yellow-500/10 blur-[120px] rounded-full pointer-events-none"></div>
 
         {/* Header */}
-        <div className="flex justify-between items-center p-8 pb-4 relative z-10">
+        <div className="flex justify-between items-center p-5 sm:p-8 pb-4 relative z-10">
           <div>
             <div className="flex items-center gap-3 mb-1">
               <div className="w-10 h-10 rounded-2xl bg-yellow-500/20 border border-yellow-500/20 flex items-center justify-center">
                 <Crown className="w-5 h-5 text-yellow-400" />
               </div>
-              <h2 className="text-3xl font-black text-white tracking-tight">Hall of Fame</h2>
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Hall of Fame</h2>
             </div>
             <p className="text-white/40 text-xs font-medium ml-[52px]">Top performers this month</p>
           </div>
-          <button onClick={onClose} className="p-3 bg-white/5 hover:bg-white/10 rounded-full transition-all text-white/60 hover:text-white border border-white/5">
+          <button onClick={onCloseAction} className="p-3.5 bg-white/5 hover:bg-white/10 rounded-full transition-all text-white/60 hover:text-white border border-white/5 min-h-[3rem] min-w-[3rem] flex items-center justify-center">
             <X className="w-5 h-5" />
           </button>
         </div>

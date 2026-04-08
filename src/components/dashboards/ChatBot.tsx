@@ -41,7 +41,7 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
   }
 
   return (
-    <div className="my-8 rounded-[1.5rem] overflow-hidden border border-white/20 bg-[#0d0d12] shadow-2xl group/code">
+    <div className="my-3 md:my-6 rounded-[1.25rem] md:rounded-[1.5rem] overflow-hidden border border-white/20 bg-[#0d0d12] shadow-2xl group/code">
       {/* Console Header */}
       <div className="flex items-center justify-between px-5 py-3 bg-white/[0.04] border-b border-white/[0.08]">
         <div className="flex items-center gap-3">
@@ -179,9 +179,9 @@ export default function ChatBot() {
     return (
       <Button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-24 md:bottom-6 right-6 h-16 w-16 rounded-[2rem] shadow-[0_8px_32px_rgba(6,182,212,0.3)] z-[10000] bg-primary hover:scale-110 active:scale-95 transition-all group border border-white/20"
+        className="fixed bottom-24 md:bottom-6 right-4 md:right-6 h-14 w-14 md:h-16 md:w-16 rounded-[1.5rem] md:rounded-[2rem] shadow-[0_8px_32px_rgba(6,182,212,0.3)] z-[10000] bg-primary hover:scale-110 active:scale-95 transition-all group border border-white/20"
       >
-        <MessageSquare className="w-8 h-8 text-white group-hover:rotate-12 transition-transform" />
+        <MessageSquare className="w-7 h-7 md:w-8 md:h-8 text-white group-hover:rotate-12 transition-transform" />
       </Button>
     );
   }
@@ -331,7 +331,7 @@ export default function ChatBot() {
                onChange={e => setInput(e.target.value)} 
                onKeyDown={e => e.key === "Enter" && handleSend()} 
                placeholder="Ask for guidance, code, or analysis..."
-               className="flex-1 bg-transparent border-0 text-white placeholder:text-white/20 focus:ring-0 text-xs md:text-sm py-4 focus:outline-none"
+               className="flex-1 bg-transparent border-0 text-white placeholder:text-white/20 focus:ring-0 text-xs md:text-sm py-3 md:py-4 focus:outline-none"
              />
              <Button onClick={() => handleSend()} className="h-10 w-10 md:h-12 md:w-12 rounded-2xl bg-primary text-white mr-1 shadow-lg shadow-primary/20"><Send className="w-4 h-4 md:w-5 md:h-5" /></Button>
           </div>

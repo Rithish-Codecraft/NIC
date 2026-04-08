@@ -34,7 +34,7 @@ export default function AdminDashboard() {
           </div>
         )}
         <div>
-          <h1 className="text-3xl font-black text-white tracking-tight uppercase">System Command</h1>
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight uppercase">System Command</h1>
           <p className="text-white/40 text-sm font-medium mt-1">Hello, {user?.name || "Administrator"}. Viewing global analytics.</p>
         </div>
       </div>
@@ -91,8 +91,8 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
          {/* Audit Log */}
          <div className="space-y-4">
-            <h2 className="text-xl font-bold ml-2 tracking-tight text-white/90 uppercase flex items-center gap-2">
-               <Clock className="w-5 h-5 text-primary" /> Recent Activity
+            <h2 className="text-base sm:text-xl font-bold ml-2 tracking-tight text-white/90 uppercase flex items-center gap-2">
+               <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-primary" /> Recent Activity
             </h2>
             <div className="glass-panel rounded-[2rem] overflow-hidden">
                <div className="p-4 space-y-2 max-h-[400px] overflow-y-auto">
@@ -118,8 +118,8 @@ export default function AdminDashboard() {
 
          {/* Quick Actions */}
          <div className="space-y-4">
-            <h2 className="text-xl font-bold ml-2 tracking-tight text-white/90 uppercase flex items-center gap-2">
-               <Settings className="w-5 h-5 text-indigo-400" /> Utility Panel
+            <h2 className="text-base sm:text-xl font-bold ml-2 tracking-tight text-white/90 uppercase flex items-center gap-2">
+               <Settings className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-400" /> Utility Panel
             </h2>
             <div className="grid grid-cols-2 gap-4">
                {[
@@ -128,7 +128,7 @@ export default function AdminDashboard() {
                   { label: "System Logs", desc: "Raw Packet Analysis", icon: Activity },
                   { label: "Global Settings", desc: "Nexus Core Overrides", icon: Settings }
                ].map((item) => (
-                  <button key={item.label} className="glass-panel p-6 rounded-[2rem] text-left hover:border-primary/40 hover:bg-white/[0.04] transition-all group">
+                  <button key={item.label} className="glass-panel p-4 md:p-6 rounded-[1.5rem] sm:rounded-[2rem] text-left hover:border-primary/40 hover:bg-white/[0.04] transition-all group min-h-[5rem]">
                      <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/[0.1] flex items-center justify-center mb-4 group-hover:border-primary/20 group-hover:bg-primary/10 transition-all">
                         <item.icon className="w-5 h-5 text-white/40 group-hover:text-primary transition-all" />
                      </div>

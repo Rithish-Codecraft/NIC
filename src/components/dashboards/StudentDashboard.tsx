@@ -117,7 +117,7 @@ export default function StudentDashboard() {
 
             <div className="flex-1 min-w-0 pt-2">
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="text-3xl md:text-4xl font-black text-white tracking-tighter truncate">{profile?.name || user?.name || "Operative"}</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tighter truncate">{profile?.name || user?.name || "Operative"}</h1>
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
@@ -190,10 +190,10 @@ export default function StudentDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full mt-2">
         {/* Real Roadmap */}
         <div className="space-y-5 flex flex-col">
-          <h2 className="text-xl font-black ml-2 tracking-tighter text-white/90 uppercase flex items-center gap-2"><Rocket className="w-6 h-6 text-primary" /> Roadmap</h2>
-          <Card className="glass-panel flex-1 rounded-[2.5rem] overflow-hidden flex flex-col min-h-[450px]">
+          <h2 className="text-lg sm:text-xl font-black ml-2 tracking-tighter text-white/90 uppercase flex items-center gap-2"><Rocket className="w-5 h-5 text-primary" /> Roadmap</h2>
+          <Card className="glass-panel flex-1 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col min-h-[300px] md:min-h-[450px]">
              <CardHeader className="bg-black/20 border-b border-white/[0.05] p-6 px-10"><CardTitle className="text-xs font-black text-primary uppercase tracking-widest">Strategic Learning Path</CardTitle></CardHeader>
-             <CardContent className="p-10 flex-1 overflow-y-auto scroller-hide">
+             <CardContent className="p-5 sm:p-10 flex-1 overflow-y-auto scroller-hide">
                <ul className="space-y-8 relative before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-white/10">
                  {tasks.length === 0 && <p className="text-white/20 text-xs font-black px-4">Initializing neural sync...</p>}
                  {tasks.map((t, idx) => {
@@ -217,13 +217,13 @@ export default function StudentDashboard() {
 
         {/* Real Active Tasks */}
         <div className="space-y-5 flex flex-col">
-          <h2 className="text-xl font-black ml-2 tracking-tighter text-white/90 uppercase flex items-center gap-2"><Zap className="w-6 h-6 text-indigo-400" /> Required</h2>
-          <Card className="glass-panel flex-1 rounded-[2.5rem] overflow-hidden flex flex-col min-h-[450px]">
+          <h2 className="text-lg sm:text-xl font-black ml-2 tracking-tighter text-white/90 uppercase flex items-center gap-2"><Zap className="w-5 h-5 text-indigo-400" /> Required</h2>
+          <Card className="glass-panel flex-1 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col min-h-[300px] md:min-h-[450px]">
              <CardHeader className="bg-black/20 border-b border-white/[0.05] p-6 px-10"><CardTitle className="text-xs font-black text-white uppercase tracking-widest">Active Operations</CardTitle></CardHeader>
-             <CardContent className="p-8 flex-1 overflow-y-auto space-y-4 scroller-hide">
+             <CardContent className="p-4 sm:p-8 flex-1 overflow-y-auto space-y-4 scroller-hide">
                {tasks.filter(t => getTaskStatus(t.id) === "NOT_STARTED").length === 0 && <div className="text-center py-24 opacity-30 font-black">CORE SECURED</div>}
                {tasks.filter(t => getTaskStatus(t.id) === "NOT_STARTED").slice(0, 3).map(t => (
-                  <div key={t.id} className="p-8 rounded-[2.5rem] bg-white/[0.04] border border-white/5 hover:bg-indigo-500/[0.05] hover:border-indigo-500/20 transition-all group cursor-pointer" onClick={() => openSubmitModal(t.id)}>
+                  <div key={t.id} className="p-5 md:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] bg-white/[0.04] border border-white/5 hover:bg-indigo-500/[0.05] hover:border-indigo-500/20 transition-all group cursor-pointer" onClick={() => openSubmitModal(t.id)}>
                      <div className="flex justify-between items-start mb-4">
                         <h3 className="font-black text-white group-hover:text-indigo-300 transition-colors text-sm uppercase tracking-tight">{t.title}</h3>
                         <span className="text-[10px] font-black px-4 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">{t.points} PTS</span>
@@ -240,10 +240,10 @@ export default function StudentDashboard() {
       {/* DRIVE & CALENDAR WIDGETS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
          <div className="space-y-4">
-            <h2 className="text-xl font-bold ml-2 flex items-center gap-2 uppercase tracking-tight text-white/90"><Calendar className="w-5 h-5 text-indigo-400" /> Calendar</h2>
-            <Card className="glass-panel rounded-[2rem] h-[350px] overflow-hidden">
-               <CardContent className="p-6 overflow-y-auto h-full scroller-hide">
-                  {loadingWidgets ? <div className="h-full flex items-center justify-center animate-pulse text-xs text-white/10">SYNCING...</div> : 
+            <h2 className="text-lg sm:text-xl font-bold ml-2 flex items-center gap-2 uppercase tracking-tight text-white/90"><Calendar className="w-5 h-5 text-indigo-400" /> Calendar</h2>
+             <Card className="glass-panel rounded-[2rem] overflow-hidden" style={{ minHeight: '200px', maxHeight: 'min(350px, 50vh)' }}>
+                <CardContent className="p-6 overflow-y-auto scroller-hide" style={{ maxHeight: 'min(350px, 50vh)' }}>
+                   {loadingWidgets ? <div className="py-10 flex items-center justify-center animate-pulse text-xs text-white/10">SYNCING...</div> : 
                   events.length === 0 ? <div className="h-full flex items-center justify-center text-xs text-white/20">NO EVENTS</div> :
                   <ul className="space-y-3">
                      {events.map(ev => (
@@ -257,10 +257,10 @@ export default function StudentDashboard() {
             </Card>
          </div>
          <div className="space-y-4">
-            <h2 className="text-xl font-bold ml-2 flex items-center gap-2 uppercase tracking-tight text-white/90"><HardDrive className="w-5 h-5 text-emerald-400" /> Cloud Storage</h2>
-            <Card className="glass-panel rounded-[2rem] h-[350px] overflow-hidden">
-               <CardContent className="p-6 overflow-y-auto h-full scroller-hide">
-                   {loadingWidgets ? <div className="h-full flex items-center justify-center animate-pulse text-xs text-white/10">INDEXING...</div> : 
+            <h2 className="text-lg sm:text-xl font-bold ml-2 flex items-center gap-2 uppercase tracking-tight text-white/90"><HardDrive className="w-5 h-5 text-emerald-400" /> Cloud Storage</h2>
+             <Card className="glass-panel rounded-[2rem] overflow-hidden" style={{ minHeight: '200px', maxHeight: 'min(350px, 50vh)' }}>
+                <CardContent className="p-6 overflow-y-auto scroller-hide" style={{ maxHeight: 'min(350px, 50vh)' }}>
+                    {loadingWidgets ? <div className="py-10 flex items-center justify-center animate-pulse text-xs text-white/10">INDEXING...</div> : 
                    files.length === 0 ? <div className="h-full flex items-center justify-center text-xs text-white/20">NO FILES</div> :
                    <ul className="space-y-3">
                       {files.map(file => (

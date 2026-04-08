@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { SheetDB } from '@/lib/googleSheets';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     // We scrape all users to associate names with profiles. This is cached/fast via Sheets API.

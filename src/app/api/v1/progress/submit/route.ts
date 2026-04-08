@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+
+export const dynamic = 'force-dynamic';
 import { SheetDB } from '@/lib/googleSheets';
 import { evaluateSubmission } from '@/lib/ai';
 import { v4 as uuidv4 } from 'uuid';

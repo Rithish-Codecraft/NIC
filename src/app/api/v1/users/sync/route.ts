@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { SheetDB } from '@/lib/googleSheets';
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
     const { uid, email, name, metadata } = await request.json();

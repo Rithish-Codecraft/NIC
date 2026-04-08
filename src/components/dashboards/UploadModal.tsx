@@ -142,17 +142,17 @@ export default function UploadModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[10001] bg-black/95 backdrop-blur-[40px] flex items-center justify-center p-4 animate-in fade-in duration-300">
-      <div className="glass-panel w-full max-w-xl rounded-[2.5rem] p-8 border-white/10 shadow-3xl relative overflow-hidden">
+    <div className="fixed inset-0 z-[10001] bg-black/95 backdrop-blur-[40px] flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-300" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+      <div className="glass-panel w-full max-w-xl max-h-[92dvh] rounded-t-[2.5rem] sm:rounded-[2.5rem] p-5 md:p-8 border-white/10 shadow-3xl relative overflow-y-auto overflow-x-hidden">
         <div className="absolute -top-32 -left-32 w-80 h-80 bg-primary/20 blur-[100px] rounded-full"></div>
         
         <div className="relative z-10">
           <div className="flex justify-between items-start mb-8">
             <div>
-               <h3 className="text-2xl font-black text-white italic tracking-tighter uppercase">Nexus Terminal</h3>
+               <h3 className="text-xl md:text-2xl font-black text-white italic tracking-tighter uppercase">Nexus Terminal</h3>
                <p className="text-[9px] font-black text-primary uppercase tracking-[0.4em] mt-1">Live Transmission Protocol</p>
             </div>
-            <button onClick={() => { stopCamera(); setIsOpen(false); }} className="p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all">
+            <button onClick={() => { stopCamera(); setIsOpen(false); }} className="p-3.5 bg-white/5 rounded-full hover:bg-white/10 transition-all min-h-[3rem] min-w-[3rem] flex items-center justify-center">
               <X className="w-5 h-5 text-white/50" />
             </button>
           </div>
@@ -193,10 +193,10 @@ export default function UploadModal() {
                )}
             </div>
 
-            <Button 
-                onClick={handleSubmit} 
-                disabled={isSubmitting || isSuccess || (!textReport && !fileRef)}
-                className={`w-full py-8 rounded-2xl font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 ${isSuccess ? "bg-emerald-500 text-white" : "bg-primary text-white"}`}
+             <Button 
+                 onClick={handleSubmit} 
+                 disabled={isSubmitting || isSuccess || (!textReport && !fileRef)}
+                 className={`w-full py-5 md:py-7 rounded-2xl font-black uppercase tracking-[0.2em] shadow-2xl hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 min-h-[3.5rem] ${isSuccess ? "bg-emerald-500 text-white" : "bg-primary text-white"}`}
              >
                 {isSubmitting ? "Transmitting..." : isSuccess ? "Sync Complete ✔" : "Execute Nexus Commit"}
              </Button>

@@ -22,6 +22,7 @@
 
     /* 10% Vibrant Accent */
     --primary: 211 100% 50%; /* Pure iOS Blue */
+    --primary-rgb: 59, 130, 246;
     --primary-foreground: 0 0% 100%;
     --accent: 211 100% 50%;
     --accent-foreground: 0 0% 100%;
@@ -36,11 +37,28 @@
 }
  
 @layer base {
+  html, body {
+    @apply overflow-x-hidden;
+  }
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide,
+  .scroller-hide,
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar,
+  .scroller-hide::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -50,6 +68,10 @@
 
 .glass-pill {
   @apply bg-white/5 backdrop-blur-[20px] border border-white/[0.05] shadow-[0_4px_16px_rgba(0,0,0,0.3)];
+}
+
+.orb-container {
+  @apply absolute inset-0 overflow-hidden pointer-events-none;
 }
 
 .orb-primary {
@@ -92,3 +114,6 @@
 
 /* Safe area padding for notched phones */
 .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pl-safe { padding-left: env(safe-area-inset-left, 0px); }
+.pr-safe { padding-right: env(safe-area-inset-right, 0px); }

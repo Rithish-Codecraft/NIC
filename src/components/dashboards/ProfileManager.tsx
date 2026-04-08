@@ -120,9 +120,9 @@ export default function ProfileManager({ isOpen, onCloseAction }: { isOpen: bool
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-primary/20 blur-[150px] rounded-full pointer-events-none"></div>
 
         {/* HEADER */}
-        <div className="p-8 pb-6 flex justify-between items-start border-b border-white/[0.06] relative z-10 shrink-0">
+        <div className="p-5 sm:p-8 pb-4 sm:pb-6 flex justify-between items-start border-b border-white/[0.06] relative z-10 shrink-0">
           <div>
-            <h2 className="text-3xl font-black text-white tracking-widest uppercase flex items-center gap-3">
+            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-widest uppercase flex items-center gap-3">
               <Fingerprint className="w-8 h-8 text-primary" /> Nexus Portfolio
             </h2>
             <p className="text-white/40 text-sm mt-1 font-medium italic">Identity & Achievement Registry v2.0</p>
@@ -143,7 +143,7 @@ export default function ProfileManager({ isOpen, onCloseAction }: { isOpen: bool
             <button
               key={t.id}
               onClick={() => setActiveTab(t.id as Tab)}
-              className={`flex items-center gap-2 py-3 px-6 rounded-2xl text-xs font-black uppercase tracking-widest transition-all shrink-0 ${activeTab === t.id ? "bg-primary text-white shadow-lg shadow-primary/20" : "text-white/40 hover:text-white/70 hover:bg-white/5"}`}
+              className={`flex items-center gap-2 py-4 px-6 rounded-2xl text-xs font-black uppercase tracking-widest transition-all shrink-0 min-h-[3rem] ${activeTab === t.id ? "bg-primary text-white shadow-lg shadow-primary/20" : "text-white/40 hover:text-white/70 hover:bg-white/5"}`}
             >
               <t.icon className="w-4 h-4" /> {t.label}
             </button>
@@ -151,7 +151,7 @@ export default function ProfileManager({ isOpen, onCloseAction }: { isOpen: bool
         </div>
 
         {/* CONTENT AREA */}
-        <div className="flex-1 overflow-y-auto p-8 relative z-10 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-8 relative z-10 custom-scrollbar">
           {/* PERSONA TAB */}
           {activeTab === "persona" && (
             <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-300">
@@ -409,14 +409,14 @@ export default function ProfileManager({ isOpen, onCloseAction }: { isOpen: bool
         </div>
 
         {/* FOOTER */}
-        <div className="p-8 border-t border-white/[0.06] flex items-center justify-between bg-black/20 shrink-0">
+        <div className="p-4 sm:p-8 border-t border-white/[0.06] flex items-center justify-between bg-black/20 shrink-0">
           <p className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em] hidden sm:block">Nexus Core Sync protocol 24:A</p>
           <div className="flex gap-4 w-full sm:w-auto">
              <button onClick={onCloseAction} className="flex-1 sm:flex-none px-10 py-4 rounded-2xl text-xs font-black uppercase text-white/40 hover:text-white transition-all">Cancel</button>
              <button 
                 onClick={handleSave} 
                 disabled={loading}
-                className={`flex-1 sm:flex-none px-12 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-2xl ${saved ? "bg-emerald-500 text-white" : "bg-primary text-white hover:scale-105 active:scale-95"}`}
+                className={`flex-1 sm:flex-none px-8 sm:px-12 py-4 rounded-2xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-2xl min-h-[3rem] ${saved ? "bg-emerald-500 text-white" : "bg-primary text-white hover:scale-105 active:scale-95"}`}
              >
                 {loading ? <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></div> : saved ? "✓ Synced" : <><Save className="w-4 h-4" /> Commit to Nexus</>}
              </button>

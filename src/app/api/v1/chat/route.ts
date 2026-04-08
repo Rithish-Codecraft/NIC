@@ -3,6 +3,8 @@ import { SheetDB } from '@/lib/googleSheets';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request) {
   let primaryKey = process.env.OPENROUTER_API_KEY;
   const secondaryKey = process.env.OPENROUTER_API_KEY_SECONDARY;
